@@ -19,13 +19,16 @@ jobs:
   build:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    container:
-      image: nimlang/nim
-      options: --user 1001
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
+      # The nimlang/nim image no longer ships NodeJS, which the JS tests need;
+      # ubuntu-latest has NodeJS preinstalled, so just install Nim on it.
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: 'stable'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
       # Runs a single command using the runners shell
       - name: Tests
         run: |
